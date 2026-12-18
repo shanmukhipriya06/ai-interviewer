@@ -119,7 +119,7 @@ def score_interview(role, resume_text, questions, conversation_text):
                 ],
                 temperature=0.3,
                 reasoning_effort="low",
-                response_format={"type": "json_schema", "json_schema": score_schema()},
+                response_format={"type": "json_schema", "json_schema": score_schema()}, # type: ignore
             )
             content = response.choices[0].message.content or "{}"
             data = json.loads(content)
